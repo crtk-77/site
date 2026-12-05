@@ -53,7 +53,7 @@
     "cards": [
       {
         "title": "Business and government dialogue",
-        "text": "We build engagement between companies, business associations and government bodies, and prepare proposals to improve the business environment, public-private partnerships and regional development."
+        "text": "We build engagement between companies, business associations and government bodies. We support investment initiatives and state support mechanisms, including special investment contracts (SPIC 2.0), and prepare proposals to develop the business environment and public-private partnerships."
       },
       {
         "title": "Agreements and partnerships",
@@ -86,10 +86,10 @@
         "title": "Digital infrastructure and data centers",
         "text": "Data center and digital infrastructure projects built on advanced technologies.",
         "tags": [
-          "Advanced technologies",
-          "Many countries — one data center",
-          "A data center in any country",
-          "Future technologies in data centers"
+          "International EPC contractor",
+          "Protected and underground data centers",
+          "Gas-engine power centers",
+          "Uptime Institute certification (Tier III, Tier IV)"
         ]
       },
       {
@@ -117,7 +117,8 @@
           "Banks",
           "Investment funds",
           "Deal structuring",
-          "Financial modeling"
+          "Financial modeling",
+          "Project finance"
         ]
       },
       {
@@ -139,7 +140,6 @@
           "Robotics",
           "Digital twins",
           "Digital platforms",
-          "Technology transfer",
           "Technological sovereignty"
         ]
       }
@@ -188,7 +188,7 @@
       },
       {
         "icon": "jiujitsu",
-        "title": "Jiu-jitsu",
+        "title": "Brazilian jiu-jitsu",
         "text": "Training sessions and support for the sports community."
       },
       {
