@@ -31,10 +31,21 @@
   var hubs = [
     [55.75, 37.62], [53.9, 27.56], [51.17, 71.45], [41.31, 69.24], [40.41, 49.87],
     [40.18, 44.51], [39.9, 116.4], [31.23, 121.47], [25.2, 55.27], [28.61, 77.21],
-    [21.03, 105.85], [30.04, 31.24], [42.87, 74.59], [59.93, 30.33], [-6.2, 106.85]
+    [21.03, 105.85], [30.04, 31.24], [42.87, 74.59], [59.93, 30.33], [-6.2, 106.85],
+    // 15..
+    [52.52, 13.40], [48.86, 2.35], [41.01, 28.98], [6.52, 3.38], [-1.29, 36.82],
+    [-26.2, 28.05], [1.35, 103.82], [35.68, 139.69], [37.57, 126.98], [-33.87, 151.21],
+    [55.03, 82.92], [43.12, 131.89], [62.03, 129.73], [-23.55, -46.63], [-34.6, -58.38],
+    [19.43, -99.13], [4.71, -74.07], [-12.05, -77.04], [23.13, -82.38], [35.69, 51.39],
+    [33.89, 35.5], [14.6, 120.98], [-36.85, 174.76]
   ];
   var links = [[0, 1], [0, 2], [0, 4], [0, 6], [0, 8], [2, 3], [3, 9], [4, 5], [6, 7],
-               [8, 9], [8, 11], [6, 10], [2, 12], [0, 13], [10, 14], [7, 2]];
+               [8, 9], [8, 11], [6, 10], [2, 12], [0, 13], [10, 14], [7, 2],
+               [1, 15], [15, 16], [0, 17], [17, 11], [11, 18], [11, 19], [19, 20], [18, 20],
+               [10, 21], [21, 14], [7, 22], [6, 23], [22, 23], [14, 24], [21, 24], [24, 37],
+               [0, 25], [25, 26], [26, 27], [25, 2], [26, 23], [27, 22], [36, 21], [36, 7],
+               [28, 29], [28, 31], [30, 33], [31, 32], [32, 29], [30, 31], [33, 31],
+               [16, 18], [18, 28], [20, 28], [16, 33], [4, 34], [34, 9], [17, 35], [35, 11], [34, 8]];
 
   var W, H, R, CX, CY, dpr;
   function resize() {
@@ -81,6 +92,30 @@
     var col = []; for (var la = -90; la <= 90; la += 4) col.push([la, lon]); grid.push(col);
   }
 
+  // Dense, evenly spread dot field (Fibonacci sphere) so the globe has no empty areas
+  var dots = [], NDOTS = 2600, GA = Math.PI * (3 - Math.sqrt(5));
+  for (var d = 0; d < NDOTS; d++) {
+    var yy = 1 - (d + 0.5) * 2 / NDOTS;
+    dots.push([Math.asin(yy) / DEG, ((d * GA) % (2 * Math.PI)) / DEG - 180]);
+  }
+  function drawDots(rot) {
+    var buckets = [[], [], [], []];
+    for (var i = 0; i < dots.length; i++) {
+      var p = project(dots[i][0], dots[i][1], rot);
+      if (p.z > 0.02) buckets[Math.min(3, Math.floor(p.z * 4))].push(p);
+    }
+    var alpha = [0.18, 0.3, 0.42, 0.55], size = [0.8, 1, 1.2, 1.35];
+    for (var b = 0; b < 4; b++) {
+      ctx.fillStyle = "rgba(160,210,255," + alpha[b] + ")";
+      ctx.beginPath();
+      for (var k = 0; k < buckets[b].length; k++) {
+        var q = buckets[b][k];
+        ctx.moveTo(q.x + size[b], q.y); ctx.arc(q.x, q.y, size[b], 0, 2 * Math.PI);
+      }
+      ctx.fill();
+    }
+  }
+
   function slerp(a, b, t) {
     var la1 = a[0] * DEG, lo1 = a[1] * DEG, la2 = b[0] * DEG, lo2 = b[1] * DEG;
     var v1 = [Math.cos(la1) * Math.cos(lo1), Math.cos(la1) * Math.sin(lo1), Math.sin(la1)];
@@ -108,6 +143,7 @@
     ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(CX, CY, R, 0, 2 * Math.PI); ctx.stroke();
     for (var i = 0; i < grid.length; i++) line(grid[i], rot, "rgba(255,255,255,0.13)", 1);
+    drawDots(rot);
 
     for (var j = 0; j < arcs.length; j++) {
       var arc = arcs[j];
