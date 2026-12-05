@@ -131,15 +131,13 @@
       },
       {
         "title": "Digitalization, automation and AI",
-        "text": "Together with technology partners, we deliver digital solutions and artificial intelligence systems from sensor to server cluster, from process automation, ERP and CRM to training teams to work with AI. Management dashboards are built on top of 1C, CRM and industry software: cash, profit, receivables, sales and operations on a single screen, with an AI assistant that explains the numbers and flags risks. AI agents process requests, waybills and acts, and prepare purchase orders, payments and document packages — the final decision stays with a person. Video analytics runs on existing cameras for security, construction sites and fire safety, while a platform for urban infrastructure brings assets, work orders and photo reports onto a single map and cuts project management effort by 1.5–2 times. Solutions are deployed on servers in Russia or inside the client's own perimeter, so data never leaves the company.",
+        "text": "Together with technology partners, we deliver digital solutions and AI from sensor to server cluster: process automation, ERP and CRM, management dashboards and platforms for urban infrastructure. An AI assistant explains the numbers, AI agents prepare documents, purchase orders and payments, and video analytics runs on existing cameras — while the final decision stays with a person. Solutions are deployed on servers in Russia or inside the client's own perimeter.",
         "tags": [
-          "Dashboards and AI assistant",
+          "Dashboards",
           "AI agents",
           "Video analytics",
           "Automation, ERP and CRM",
-          "Urban infrastructure on the map",
-          "Trade, construction, logistics, manufacturing",
-          "AI training",
+          "Urban infrastructure",
           "On-premise"
         ]
       }
