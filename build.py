@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the static TAIC site.
+"""Builds the static TAIC Center (TAICC) site.
 
 Texts live in content/ru.json and content/en.json. Edit them, then run:
 
@@ -26,65 +26,49 @@ SQUARE_COLORS = ["#00A3E2", "#99C2E9", "#5E388E", "#3560AA", "#1D3176", "#00A3E2
 
 
 # --------------------------------------------------------------------------
-# Logo: T A I + a heavy "C" with a globe inside and a person in its opening,
-# pointing at the globe (as on the original badge slide).
+# Logo "TAICC": heavy T A I C, and the last C is the mark —
+# the C embraces a globe, the person's head is the cyan circle in its opening.
 # --------------------------------------------------------------------------
-def _ring_c(cx, cy, r_out, r_in, gap_deg):
-    a = math.radians(gap_deg)
-    ox, oy = r_out * math.cos(a), r_out * math.sin(a)
-    ix, iy = r_in * math.cos(a), r_in * math.sin(a)
-    f = lambda v: f"{v:.2f}"
+def _ring(cx, cy, gap_center, gap_half, r_out=50, r_in=31):
+    a1, a2 = math.radians(gap_center + gap_half), math.radians(gap_center - gap_half)
+    p = lambda r, a: f"{cx + r * math.cos(a):.2f} {cy - r * math.sin(a):.2f}"
+    return (f"M{p(r_out, a1)}A{r_out} {r_out} 0 1 0 {p(r_out, a2)}"
+            f"L{p(r_in, a2)}A{r_in} {r_in} 0 1 1 {p(r_in, a1)}Z")
+
+
+def _globe(cx, cy, r, ink, sw):
+    h = math.sqrt(r * r - (r / 2) ** 2)
+    return (f'<g fill="none" stroke="{ink}" stroke-width="{sw}">'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}"/><ellipse cx="{cx}" cy="{cy}" rx="{r * 0.45:.2f}" ry="{r}"/>'
+            f'<path d="M{cx} {cy - r}V{cy + r}M{cx - r} {cy}H{cx + r}'
+            f'M{cx - h:.2f} {cy - r / 2}H{cx + h:.2f}M{cx - h:.2f} {cy + r / 2}H{cx + h:.2f}"/></g>')
+
+
+def mark_parts(ink, accent, x=0):
+    """The embrace mark in a 100x100 box starting at x."""
+    cx, cy = x + 50, 50
+    a = math.radians(40)
+    hx, hy = cx + 40.5 * math.cos(a), cy - 40.5 * math.sin(a)
+    return (f'<path fill="{ink}" d="{_ring(cx, cy, 40, 22)}"/>' + _globe(cx, cy + 1, 20, ink, 3.2)
+            + f'<circle cx="{hx:.2f}" cy="{hy:.2f}" r="9.5" fill="{accent}"/>')
+
+
+LETTERS = ('<path d="M0 0H66V18H42V100H24V18H0Z"/>'
+           '<path fill-rule="evenodd" d="M72 100L98 0H120L146 100H127L121.5 79H96.5L91 100ZM101 62H117L109 30Z"/>'
+           '<path d="M154 0H172V100H154Z"/>')
+
+
+def logo_svg(ink=NAVY, accent=CYAN, title="TAIC Center"):
+    plain_c = f'<path d="{_ring(232, 50, 0, 36)}"/>'
     return (
-        f"M{f(cx + ox)} {f(cy - oy)} "
-        f"A{r_out} {r_out} 0 1 0 {f(cx + ox)} {f(cy + oy)} "
-        f"L{f(cx + ix)} {f(cy + iy)} "
-        f"A{r_in} {r_in} 0 1 1 {f(cx + ix)} {f(cy - iy)} Z"
-    )
-
-
-def mark_parts(ink, accent):
-    """The C-globe-person mark, drawn around centre (232, 50)."""
-    cx, cy, rg = 232, 50, 21
-    half = math.sqrt(rg * rg - (rg / 2) ** 2)
-    globe = (
-        f'<g fill="none" stroke="{ink}" stroke-width="3.4">'
-        f'<circle cx="{cx}" cy="{cy}" r="{rg}"/>'
-        f'<ellipse cx="{cx}" cy="{cy}" rx="9.5" ry="{rg}"/>'
-        f'<path d="M{cx} {cy - rg}V{cy + rg}M{cx - rg} {cy}H{cx + rg}'
-        f'M{cx - half:.2f} {cy - rg / 2}H{cx + half:.2f}M{cx - half:.2f} {cy + rg / 2}H{cx + half:.2f}"/>'
-        f"</g>"
-    )
-    person = (
-        f'<g fill="none" stroke="{accent}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">'
-        f'<ellipse cx="291" cy="31" rx="7" ry="8.5"/>'
-        f'<path d="M302 100V60Q302 47 289 47H259Q255 47 255 51.5Q255 56 259.5 56H280V100"/>'
-        f'<path d="M291 72V100"/>'
-        f"</g>"
-    )
-    ring = f'<path fill="{ink}" d="{_ring_c(cx, cy, 50, 32, 38)}"/>'
-    return ring + globe + person
-
-
-def logo_svg(ink=NAVY, accent=CYAN, title="TAIC"):
-    letters = (
-        f'<g fill="{ink}">'
-        '<path d="M0 0H66V18H42V100H24V18H0Z"/>'
-        '<path fill-rule="evenodd" d="M72 100L98 0H120L146 100H127L121.5 79H96.5L91 100ZM101 62H117L109 30Z"/>'
-        '<path d="M154 0H172V100H154Z"/>'
-        "</g>"
-    )
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 310 104" role="img" aria-label="{escape(title)}">'
-        f"<title>{escape(title)}</title>{letters}{mark_parts(ink, accent)}</svg>"
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 396 104" role="img" aria-label="{escape(title)}">'
+        f'<title>{escape(title)}</title><g fill="{ink}">{LETTERS}{plain_c}</g>{mark_parts(ink, accent, 292)}</svg>'
     )
 
 
 def mark_svg(ink=NAVY, accent=CYAN, bg=None):
-    rect = f'<rect x="178" y="-6" width="132" height="112" rx="16" fill="{bg}"/>' if bg else ""
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="178 -6 132 112">'
-        f"{rect}{mark_parts(ink, accent)}</svg>"
-    )
+    rect = f'<rect x="-8" y="-8" width="116" height="116" rx="18" fill="{bg}"/>' if bg else ""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 116 116">{rect}{mark_parts(ink, accent)}</svg>'
 
 
 # --------------------------------------------------------------------------
@@ -186,7 +170,7 @@ def render(c, prefix, other_href, alt_paths):
 <body>
 <header class="header" id="top">
   <div class="container header__inner">
-    <a class="brand" href="#top" aria-label="TAIC">
+    <a class="brand" href="#top" aria-label="TAIC Center">
       <span class="brand__logo">{logo_svg()}</span>
       <span class="brand__caption">{caption}</span>
     </a>
@@ -291,7 +275,7 @@ def render(c, prefix, other_href, alt_paths):
     <div class="footer__contacts">
       <a href="mailto:{e(contacts["email"])}">{e(contacts["email"])}</a>
     </div>
-    <p class="footer__copy">© {date.today().year} TAIC. {e(footer["rights"])}</p>
+    <p class="footer__copy">© {date.today().year} TAIC Center. {e(footer["rights"])}</p>
   </div>
 </footer>
 <script src="{prefix}assets/js/main.js" defer></script>

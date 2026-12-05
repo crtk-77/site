@@ -1,4 +1,4 @@
-# TAIC — сайт Центра развития технологий и кооперации
+# TAIC Center (TAICC) — сайт Центра развития технологий и кооперации
 
 Сайт-визитка на двух языках: русская версия — `index.html`, английская — `en/index.html`.
 Цвета и шрифты (Wix Madefor) — в стиле МКПП (ic-ie.com).
@@ -14,12 +14,12 @@
 
 3. Закоммитьте изменения — GitHub Pages опубликует их автоматически.
 
-`build.py` также рисует логотип TAIC: `assets/img/logo.svg`, `logo-white.svg`, `favicon.svg`.
+`build.py` также рисует логотип TAICC: `assets/img/logo.svg`, `logo-white.svg`, `favicon.svg`.
 
 ## Структура
 
 - `content/` — тексты RU / EN
 - `assets/css/style.css` — стили (цвета в начале файла)
 - `assets/js/main.js` — мобильное меню и анимированный глобус на первом экране
-- `assets/img/` — логотипы TAIC и логотип партнёра (МКПП)
+- `assets/img/` — логотипы TAICC и логотип партнёра (МКПП)
 - Сайт работает на GitHub Pages: https://crtk-77.github.io/site/ (домен taic.center подключим позже)
