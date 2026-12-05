@@ -2,7 +2,7 @@
   "lang": "en",
   "meta": {
     "title": "TAIC Center — Technology Advancement and International Cooperation Center",
-    "description": "TAIC Center (TAICC) is a project office for companies, partners and experts: innovation, digital infrastructure and data centers, cross-border logistics, energy, finance and business events."
+    "description": "TAIC Center (TAICC) is a project office for companies, partners and experts: innovation, digital infrastructure and data centers, cross-border logistics, energy, finance, digitalization and AI, and business events."
   },
   "logo_caption": [
     "Technology Advancement and",
@@ -130,14 +130,15 @@
         ]
       },
       {
-        "title": "Digital platforms for urban infrastructure",
-        "text": "We implement web platforms that bring a city's assets and the work on them onto a single map: statuses, work orders, deadlines and photo reports. Clients, contractors and supervisory bodies work in one system in real time, with no file forwarding or extra links in the chain. In road infrastructure deployments, project management effort has been cut by 1.5–2 times. Solutions are hosted on servers in Russia or inside the client's own perimeter.",
+        "title": "Digitalization, automation and AI",
+        "text": "Together with technology partners, we deliver digital solutions for business, industry and urban services: process automation, ERP and CRM, low-code platforms, AI agents and smart city systems. For example, a web platform for road infrastructure brings assets, work orders, deadlines and photo reports onto a single map: the client and contractors work in one system, and project management effort drops by 1.5–2 times. We train teams to work with AI and host solutions on servers in Russia or inside the client's own perimeter.",
         "tags": [
-          "Road infrastructure",
-          "Housing and public spaces",
-          "Work control on the map",
-          "Photo reporting",
-          "Servers in Russia"
+          "Automation, ERP and CRM",
+          "AI agents",
+          "Smart city",
+          "Urban infrastructure on the map",
+          "AI training",
+          "On-premise and servers in Russia"
         ]
       }
     ]
