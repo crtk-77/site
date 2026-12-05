@@ -21,6 +21,10 @@ SITE_URL = "https://taic.center"
 import hashlib
 ASSET_V = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ("assets/css/style.css", "assets/js/main.js"))).hexdigest()[:8]
 
+def favicon_v():
+    return hashlib.md5(favicon_svg().encode()).hexdigest()[:8]
+
+
 # Brand colors (from the ICIE / MKPP palette)
 NAVY = "#1D3176"
 CYAN = "#00A3E2"
@@ -54,6 +58,13 @@ def mark_parts(ink, accent, x=0):
     hx, hy = cx + 41 * math.cos(a), cy - 41 * math.sin(a)
     return (f'<path fill="{ink}" d="{_ring(cx, cy, 12, 30)}"/>' + _globe(cx - 1, cy + 1, 19, ink, 3.2)
             + f'<circle cx="{hx:.2f}" cy="{hy:.2f}" r="8.5" fill="{accent}"/>')
+
+
+def favicon_svg():
+    """Dark mark on a transparent background; turns white in dark browser themes so it stays visible."""
+    style = (f'<style>@media (prefers-color-scheme: dark){{[fill="{NAVY}"]{{fill:#fff}}'
+             f'[stroke="{NAVY}"]{{stroke:#fff}}}}</style>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 104">{style}{mark_parts(NAVY, CYAN)}</svg>'
 
 
 LETTERS = ('<path d="M0 0H66V18H42V100H24V18H0Z"/>'
@@ -164,7 +175,7 @@ def render(c, prefix, other_href, alt_paths):
 <meta property="og:description" content="{e(c["meta"]["description"])}">
 <meta property="og:url" content="{SITE_URL}{path_self}">
 <meta name="theme-color" content="{NAVY}">
-<link rel="icon" href="{prefix}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{prefix}assets/img/favicon.svg?v={favicon_v()}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&family=Wix+Madefor+Text:wght@400..800&display=swap">
@@ -292,7 +303,7 @@ def main():
     img.mkdir(parents=True, exist_ok=True)
     (img / "logo.svg").write_text(logo_svg(), encoding="utf-8")
     (img / "logo-white.svg").write_text(logo_svg(WHITE, CYAN), encoding="utf-8")
-    (img / "favicon.svg").write_text(mark_svg(WHITE, CYAN, bg=NAVY), encoding="utf-8")
+    (img / "favicon.svg").write_text(favicon_svg(), encoding="utf-8")
 
     ru = json.loads((ROOT / "content" / "ru.json").read_text(encoding="utf-8"))
     en = json.loads((ROOT / "content" / "en.json").read_text(encoding="utf-8"))
