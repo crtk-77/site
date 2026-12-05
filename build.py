@@ -17,6 +17,9 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://taic.center"
+# Cache-busting version for CSS/JS: changes whenever their content changes
+import hashlib
+ASSET_V = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ("assets/css/style.css", "assets/js/main.js"))).hexdigest()[:8]
 
 # Brand colors (from the ICIE / MKPP palette)
 NAVY = "#1D3176"
@@ -165,7 +168,7 @@ def render(c, prefix, other_href, alt_paths):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&family=Wix+Madefor+Text:wght@400..800&display=swap">
-<link rel="stylesheet" href="{prefix}assets/css/style.css">
+<link rel="stylesheet" href="{prefix}assets/css/style.css?v={ASSET_V}">
 </head>
 <body>
 <header class="header" id="top">
@@ -278,7 +281,7 @@ def render(c, prefix, other_href, alt_paths):
     <p class="footer__copy">© {date.today().year} TAIC Center. {e(footer["rights"])}</p>
   </div>
 </footer>
-<script src="{prefix}assets/js/main.js" defer></script>
+<script src="{prefix}assets/js/main.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
