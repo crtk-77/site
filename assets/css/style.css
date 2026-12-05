@@ -63,7 +63,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .header__inner { height: 100%; display: flex; align-items: center; gap: 32px; }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; flex-shrink: 0; }
-.brand__logo svg { width: 118px; height: auto; }
+.brand__logo svg { width: 150px; height: auto; }
 .brand__caption {
   font-family: var(--display); font-weight: 600; font-size: 12px; line-height: 1.25;
   color: var(--cyan); max-width: 220px;
@@ -176,7 +176,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: var(--navy); color: #fff; padding: 48px 64px;
 }
 .callout p { font-family: var(--display); font-size: clamp(19px, 2vw, 24px); line-height: 1.45; max-width: 640px; }
-.callout__mark svg { width: 160px; margin-left: auto; }
+.callout__mark svg { width: 150px; margin-left: auto; }
 
 /* Sport & community */
 .sports { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
@@ -207,7 +207,7 @@ ul { margin: 0; padding: 0; list-style: none; }
     radial-gradient(circle at 30% 30%, rgba(0, 163, 226, .35), transparent 55%),
     linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
 }
-.contact__art svg { width: 58%; max-width: 260px; }
+.contact__art svg { width: 52%; max-width: 230px; }
 .contact__body { padding: 64px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .contact__title { font-weight: 700; text-transform: uppercase; color: var(--navy); font-size: clamp(26px, 3vw, 36px); line-height: 1.2; margin-bottom: 18px; }
 .contact__body > p { color: var(--muted); font-size: 18px; margin-bottom: 32px; max-width: 460px; }
@@ -217,7 +217,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Footer */
 .footer { background: #15161b; color: rgba(255, 255, 255, .75); padding: 56px 0 40px; font-size: 15px; }
 .footer__inner { display: grid; grid-template-columns: 1fr auto; gap: 28px 40px; align-items: start; }
-.footer__logo svg { width: 120px; margin-bottom: 14px; }
+.footer__logo svg { width: 160px; margin-bottom: 14px; }
 .footer__contacts { text-align: right; }
 .footer__contacts a { font-family: var(--display); font-weight: 600; font-size: 22px; color: #fff; text-decoration: none; }
 .footer__contacts a:hover { color: var(--cyan); }

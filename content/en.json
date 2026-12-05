@@ -1,8 +1,8 @@
 {
   "lang": "en",
   "meta": {
-    "title": "TAIC — Technology Advancement and International Cooperation Center",
-    "description": "TAIC is a project office for companies, partners and experts: innovation, digital infrastructure and data centers, cross-border logistics, energy, finance and business events."
+    "title": "TAIC Center — Technology Advancement and International Cooperation Center",
+    "description": "TAIC Center (TAICC) is a project office for companies, partners and experts: innovation, digital infrastructure and data centers, cross-border logistics, energy, finance and business events."
   },
   "logo_caption": [
     "Technology Advancement and",
@@ -46,10 +46,10 @@
     "title": "About us",
     "slogan": "We bring together companies, expertise and capital around the projects of the future",
     "text": [
-      "The Technology Advancement and International Cooperation Center (TAIC) is a project office for members, partners and companies that want to take part in projects in scientific and technological progress, digital infrastructure, logistics, energy and finance.",
+      "The Technology Advancement and International Cooperation Center (TAIC Center, TAICC) is a project office for members, partners and companies that want to take part in projects in scientific and technological progress, digital infrastructure, logistics, energy and finance.",
       "We help find partners, assemble a team, prepare a project and support it from idea to implementation."
     ],
-    "partner_note": "TAIC is an independent organization and a partner of the International Congress of Industrialists and Entrepreneurs (ICIE).",
+    "partner_note": "TAIC Center is an independent organization and a partner of the International Congress of Industrialists and Entrepreneurs (ICIE).",
     "cards": [
       {
         "title": "Business and government dialogue",
@@ -203,7 +203,7 @@
     "title": "Tell us about your project",
     "text": "Write to us to discuss how to join the Center's projects or propose your own.",
     "email": "info@taic.center",
-    "email_subject": "Inquiry from the TAIC website",
+    "email_subject": "Inquiry from the TAIC Center website",
     "button": "Write to us"
   },
   "footer": {
