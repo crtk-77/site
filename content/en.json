@@ -4,13 +4,31 @@
     "title": "TAIC — Technology Advancement and International Cooperation Center",
     "description": "TAIC is a project office for companies, partners and experts: innovation, digital infrastructure and data centers, cross-border logistics, energy, finance and business events."
   },
-  "logo_caption": ["Technology Advancement and", "International Cooperation Center"],
+  "logo_caption": [
+    "Technology Advancement and",
+    "International Cooperation Center"
+  ],
   "nav": [
-    ["#about", "About"],
-    ["#directions", "Focus areas"],
-    ["#mission", "Mission"],
-    ["#community", "Sport & Community"],
-    ["#contacts", "Contacts"]
+    [
+      "#about",
+      "About"
+    ],
+    [
+      "#directions",
+      "Focus areas"
+    ],
+    [
+      "#mission",
+      "Mission"
+    ],
+    [
+      "#community",
+      "Sport & Community"
+    ],
+    [
+      "#contacts",
+      "Contacts"
+    ]
   ],
   "lang_switch": "RU",
   "menu_label": "Menu",
@@ -58,32 +76,58 @@
       {
         "title": "Innovation and technological progress",
         "text": "We build a map of scientific and technological progress, track promising developments and connect their authors with industrial companies and investors.",
-        "tags": ["Technology map", "Technology transfer", "Pilot projects"]
+        "tags": [
+          "Technology map",
+          "Technology transfer",
+          "Pilot projects"
+        ]
       },
       {
         "title": "Digital infrastructure and data centers",
         "text": "Data center and digital infrastructure projects built on advanced technologies.",
-        "tags": ["Advanced technologies", "Many countries — one data center", "A data center in any country", "Future technologies in data centers"]
+        "tags": [
+          "Advanced technologies",
+          "Many countries — one data center",
+          "A data center in any country",
+          "Future technologies in data centers"
+        ]
       },
       {
         "title": "Cross-border logistics",
         "text": "We help build international supply chains: routes, logistics hubs, foreign trade and customs matters.",
-        "tags": ["Routes", "Logistics hubs", "Foreign trade"]
+        "tags": [
+          "Routes",
+          "Logistics hubs",
+          "Foreign trade"
+        ]
       },
       {
         "title": "Energy",
         "text": "Projects in power generation, grid infrastructure and energy efficiency, including power supply for digital infrastructure.",
-        "tags": ["Generation", "Grids", "Energy efficiency"]
+        "tags": [
+          "Generation",
+          "Grids",
+          "Energy efficiency"
+        ]
       },
       {
         "title": "Finance and investment",
         "text": "We work with banks and investment funds, structure deals and build financial models so that participants' projects get funded.",
-        "tags": ["Banks", "Investment funds", "Deal structuring", "Financial modeling"]
+        "tags": [
+          "Banks",
+          "Investment funds",
+          "Deal structuring",
+          "Financial modeling"
+        ]
       },
       {
         "title": "Business events",
         "text": "We organize and take part in forums, conferences and business meetings where participants find partners and present their projects.",
-        "tags": ["Forums", "Conferences", "Business meetings"]
+        "tags": [
+          "Forums",
+          "Conferences",
+          "Business meetings"
+        ]
       }
     ]
   },
@@ -113,17 +157,46 @@
     "title": "Sport and community",
     "lead": "Informal contact strengthens business ties. We develop sports communities and support public initiatives.",
     "items": [
-      { "icon": "golf", "title": "Golf", "text": "Tournaments and club meetings for participants and partners." },
-      { "icon": "basketball", "title": "Basketball", "text": "Team games and amateur tournaments." },
-      { "icon": "archery", "title": "Archery", "text": "Training and competitions in precision and focus." },
-      { "icon": "jiujitsu", "title": "Jiu-jitsu", "text": "Training sessions and support for the sports community." },
-      { "icon": "community", "title": "Public initiatives", "text": "Social and educational projects, support for youth and amateur sport." }
+      {
+        "icon": "golf",
+        "title": "Golf",
+        "text": "Tournaments and club meetings for participants and partners."
+      },
+      {
+        "icon": "basketball",
+        "title": "Basketball",
+        "text": "Team games and amateur tournaments."
+      },
+      {
+        "icon": "archery",
+        "title": "Archery",
+        "text": "Training and competitions in precision and focus."
+      },
+      {
+        "icon": "jiujitsu",
+        "title": "Jiu-jitsu",
+        "text": "Training sessions and support for the sports community."
+      },
+      {
+        "icon": "community",
+        "title": "Public initiatives",
+        "text": "Social and educational projects, support for youth and amateur sport."
+      }
     ]
   },
   "partners": {
     "title": "Partners",
     "items": [
-      { "logo": "partner-icie.svg", "name": "International Congress of Industrialists and Entrepreneurs", "url": "https://ic-ie.com/" }
+      {
+        "logo": "partner-icie.svg",
+        "name": "International Congress of Industrialists and Entrepreneurs",
+        "url": "https://ic-ie.com/"
+      },
+      {
+        "logo": "partner-b1.svg",
+        "name": "B1 Group",
+        "url": "https://b1.ru/"
+      }
     ]
   },
   "contacts": {

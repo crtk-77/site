@@ -153,7 +153,7 @@ def render(c, prefix, other_href, alt_paths):
     )
     partner_items = "".join(
         f'<a class="partner" href="{e(p["url"])}" target="_blank" rel="noopener">'
-        f'<img src="{prefix}assets/img/{e(p["logo"])}" alt="{e(p["name"])}" width="233" height="122">'
+        f'<img src="{prefix}assets/img/{e(p["logo"])}" alt="{e(p["name"])}">'
         f'<span>{e(p["name"])}</span></a>'
         for p in partners["items"]
     )

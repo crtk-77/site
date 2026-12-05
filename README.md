@@ -22,4 +22,4 @@
 - `assets/css/style.css` — стили (цвета в начале файла)
 - `assets/js/main.js` — мобильное меню и анимированный глобус на первом экране
 - `assets/img/` — логотипы TAIC и логотип партнёра (МКПП)
-- `CNAME` — домен `taic.center` для GitHub Pages
+- Сайт работает на GitHub Pages: https://crtk-77.github.io/site/ (домен taic.center подключим позже)

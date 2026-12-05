@@ -196,7 +196,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 28px 36px; border: 1px solid var(--line); transition: box-shadow .2s, border-color .2s;
 }
 .partner:hover { box-shadow: var(--shadow); border-color: transparent; }
-.partner img { width: 200px; height: auto; }
+.partner img { height: 104px; width: auto; max-width: 200px; }
 .partner span { max-width: 260px; font-family: var(--display); font-weight: 600; color: var(--navy); line-height: 1.35; }
 
 /* Contact */
