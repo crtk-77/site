@@ -22,4 +22,4 @@
 - `assets/css/style.css` — стили (цвета в начале файла)
 - `assets/js/main.js` — мобильное меню и анимированный глобус на первом экране
 - `assets/img/` — логотипы TAICC и логотип партнёра (МКПП)
-- Сайт работает на GitHub Pages: https://crtk-77.github.io/site/ (домен taic.center подключим позже)
+- Сайт работает на GitHub Pages по адресу https://taic.center (файл CNAME). DNS домена — в Selectel (a–d.ns.selectel.ru), почта — nicmail.ru.
