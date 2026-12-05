@@ -50,10 +50,10 @@ def _globe(cx, cy, r, ink, sw):
 def mark_parts(ink, accent, x=0):
     """The embrace mark in a 100x100 box starting at x."""
     cx, cy = x + 50, 50
-    a = math.radians(40)
-    hx, hy = cx + 40.5 * math.cos(a), cy - 40.5 * math.sin(a)
-    return (f'<path fill="{ink}" d="{_ring(cx, cy, 40, 22)}"/>' + _globe(cx, cy + 1, 20, ink, 3.2)
-            + f'<circle cx="{hx:.2f}" cy="{hy:.2f}" r="9.5" fill="{accent}"/>')
+    a = math.radians(12)
+    hx, hy = cx + 41 * math.cos(a), cy - 41 * math.sin(a)
+    return (f'<path fill="{ink}" d="{_ring(cx, cy, 12, 30)}"/>' + _globe(cx - 1, cy + 1, 19, ink, 3.2)
+            + f'<circle cx="{hx:.2f}" cy="{hy:.2f}" r="8.5" fill="{accent}"/>')
 
 
 LETTERS = ('<path d="M0 0H66V18H42V100H24V18H0Z"/>'
@@ -64,8 +64,8 @@ LETTERS = ('<path d="M0 0H66V18H42V100H24V18H0Z"/>'
 def logo_svg(ink=NAVY, accent=CYAN, title="TAIC Center"):
     plain_c = f'<path d="{_ring(232, 50, 0, 36)}"/>'
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 396 104" role="img" aria-label="{escape(title)}">'
-        f'<title>{escape(title)}</title><g fill="{ink}">{LETTERS}{plain_c}</g>{mark_parts(ink, accent, 292)}</svg>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 386 104" role="img" aria-label="{escape(title)}">'
+        f'<title>{escape(title)}</title><g fill="{ink}">{LETTERS}{plain_c}</g>{mark_parts(ink, accent, 282)}</svg>'
     )
 
 
