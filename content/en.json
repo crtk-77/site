@@ -131,14 +131,16 @@
       },
       {
         "title": "Digitalization, automation and AI",
-        "text": "Together with technology partners, we deliver digital solutions for business, industry and urban services: process automation, ERP and CRM, low-code platforms, AI agents and smart city systems. For example, a web platform for road infrastructure brings assets, work orders, deadlines and photo reports onto a single map: the client and contractors work in one system, and project management effort drops by 1.5–2 times. We train teams to work with AI and host solutions on servers in Russia or inside the client's own perimeter.",
+        "text": "Together with technology partners, we deliver digital solutions and artificial intelligence systems from sensor to server cluster, from process automation, ERP and CRM to training teams to work with AI. Management dashboards are built on top of 1C, CRM and industry software: cash, profit, receivables, sales and operations on a single screen, with an AI assistant that explains the numbers and flags risks. AI agents process requests, waybills and acts, and prepare purchase orders, payments and document packages — the final decision stays with a person. Video analytics runs on existing cameras for security, construction sites and fire safety, while a platform for urban infrastructure brings assets, work orders and photo reports onto a single map and cuts project management effort by 1.5–2 times. Solutions are deployed on servers in Russia or inside the client's own perimeter, so data never leaves the company.",
         "tags": [
-          "Automation, ERP and CRM",
+          "Dashboards and AI assistant",
           "AI agents",
-          "Smart city",
+          "Video analytics",
+          "Automation, ERP and CRM",
           "Urban infrastructure on the map",
+          "Trade, construction, logistics, manufacturing",
           "AI training",
-          "On-premise and servers in Russia"
+          "On-premise"
         ]
       }
     ]
