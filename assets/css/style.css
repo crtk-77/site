@@ -148,6 +148,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Directions */
 .dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+/* a last card alone in its row spans the full width */
+.dir:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+.dir:last-child:nth-child(3n+1) p { max-width: 820px; }
 .dir { background: #fff; padding: 34px 30px 32px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
 .dir__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
 .dir__num { font-family: var(--display); font-weight: 700; font-size: 34px; color: var(--blue); }
@@ -227,6 +230,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 1100px) {
   .brand__caption { display: none; }
   .dirs { grid-template-columns: repeat(2, 1fr); }
+  .dir:last-child:nth-child(3n+1) { grid-column: auto; }
+  .dir:last-child:nth-child(2n+1) { grid-column: 1 / -1; }
   .sports { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 900px) {
@@ -258,6 +263,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .section-title__line { flex-basis: 40px; }
   .hero__points { grid-template-columns: 1fr; gap: 16px; margin: 32px 0 36px; }
   .cards, .dirs { grid-template-columns: 1fr; }
+  .dir:last-child:nth-child(n) { grid-column: auto; }
   .sports { grid-template-columns: repeat(2, 1fr); }
   .contact__body { padding: 40px 28px; }
   .partner { flex-direction: column; align-items: flex-start; }

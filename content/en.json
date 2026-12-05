@@ -71,7 +71,7 @@
   },
   "directions": {
     "title": "Focus areas",
-    "lead": "Six areas in which we shape and support projects.",
+    "lead": "Seven areas in which we shape and support projects.",
     "items": [
       {
         "title": "Innovation and technological progress",
@@ -127,6 +127,17 @@
           "Forums",
           "Conferences",
           "Business meetings"
+        ]
+      },
+      {
+        "title": "Digital platforms for urban infrastructure",
+        "text": "We implement web platforms that bring a city's assets and the work on them onto a single map: statuses, work orders, deadlines and photo reports. Clients, contractors and supervisory bodies work in one system in real time, with no file forwarding or extra links in the chain. In road infrastructure deployments, project management effort has been cut by 1.5–2 times. Solutions are hosted on servers in Russia or inside the client's own perimeter.",
+        "tags": [
+          "Road infrastructure",
+          "Housing and public spaces",
+          "Work control on the map",
+          "Photo reporting",
+          "Servers in Russia"
         ]
       }
     ]

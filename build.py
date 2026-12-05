@@ -29,7 +29,7 @@ def favicon_v():
 NAVY = "#1D3176"
 CYAN = "#00A3E2"
 WHITE = "#FFFFFF"
-SQUARE_COLORS = ["#00A3E2", "#99C2E9", "#5E388E", "#3560AA", "#1D3176", "#00A3E2"]
+SQUARE_COLORS = ["#00A3E2", "#99C2E9", "#5E388E", "#3560AA", "#1D3176", "#00A3E2", "#5E388E", "#99C2E9"]
 
 
 # --------------------------------------------------------------------------
@@ -132,13 +132,13 @@ def render(c, prefix, other_href, alt_paths):
     mailto = f'mailto:{contacts["email"]}?subject={quote(contacts["email_subject"])}'
 
     about_cards = "".join(
-        f'<article class="card"><span class="card__num" style="background:{SQUARE_COLORS[i]}">{i + 1}</span>'
+        f'<article class="card"><span class="card__num" style="background:{SQUARE_COLORS[i % len(SQUARE_COLORS)]}">{i + 1}</span>'
         f'<h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></article>'
         for i, x in enumerate(about["cards"])
     )
     dir_cards = "".join(
         f'<article class="dir"><div class="dir__head"><span class="dir__num">{i + 1:02d}/</span>'
-        f'<span class="dir__bar" style="background:{SQUARE_COLORS[i]}"></span></div>'
+        f'<span class="dir__bar" style="background:{SQUARE_COLORS[i % len(SQUARE_COLORS)]}"></span></div>'
         f'<h3>{e(x["title"])}</h3><p>{e(x["text"])}</p>'
         f'<ul class="tags">{"".join(f"<li>{e(t)}</li>" for t in x["tags"])}</ul></article>'
         for i, x in enumerate(dirs["items"])
