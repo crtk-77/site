@@ -1,0 +1,140 @@
+{
+  "lang": "en",
+  "meta": {
+    "title": "TAIC — Technology Advancement and International Cooperation Center",
+    "description": "TAIC is a project office for companies, partners and experts: innovation, digital infrastructure and data centers, cross-border logistics, energy, finance and business events."
+  },
+  "logo_caption": ["Technology Advancement and", "International Cooperation Center"],
+  "nav": [
+    ["#about", "About"],
+    ["#directions", "Focus areas"],
+    ["#mission", "Mission"],
+    ["#community", "Sport & Community"],
+    ["#contacts", "Contacts"]
+  ],
+  "lang_switch": "RU",
+  "menu_label": "Menu",
+  "hero": {
+    "eyebrow": "Центр развития технологий и кооперации",
+    "title": "Technology and cooperation for systemic growth",
+    "points": [
+      "A project office for members, partners and participating companies",
+      "An independent partner of the International Congress of Industrialists and Entrepreneurs"
+    ],
+    "cta_primary": "Focus areas",
+    "cta_secondary": "Get in touch"
+  },
+  "about": {
+    "title": "About us",
+    "slogan": "We bring together companies, expertise and capital around the projects of the future",
+    "text": [
+      "The Technology Advancement and International Cooperation Center (TAIC) is a project office for members, partners and companies that want to take part in projects in scientific and technological progress, digital infrastructure, logistics, energy and finance.",
+      "We help find partners, assemble a team, prepare a project and support it from idea to implementation."
+    ],
+    "partner_note": "TAIC is an independent organization and a partner of the International Congress of Industrialists and Entrepreneurs (ICIE).",
+    "cards": [
+      {
+        "title": "Business and government dialogue",
+        "text": "We build engagement between companies, business associations and government bodies, and prepare proposals to improve the business environment, public-private partnerships and regional development."
+      },
+      {
+        "title": "Agreements and partnerships",
+        "text": "We prepare and support agreements with interstate and regional associations, international partners and research and expert organizations."
+      },
+      {
+        "title": "Projects and expertise",
+        "text": "We maintain a database of projects and programs, assess their effectiveness and bring in experts and partners to address participants' needs."
+      },
+      {
+        "title": "Technological cooperation",
+        "text": "We unite companies from different countries around joint technology projects as a driver of systemic growth for participants and their economies."
+      }
+    ]
+  },
+  "directions": {
+    "title": "Focus areas",
+    "lead": "Six areas in which we shape and support projects.",
+    "items": [
+      {
+        "title": "Innovation and technological progress",
+        "text": "We build a map of scientific and technological progress, track promising developments and connect their authors with industrial companies and investors.",
+        "tags": ["Technology map", "Technology transfer", "Pilot projects"]
+      },
+      {
+        "title": "Digital infrastructure and data centers",
+        "text": "Data center and digital infrastructure projects built on advanced technologies.",
+        "tags": ["Advanced technologies", "Many countries — one data center", "A data center in any country", "Future technologies in data centers"]
+      },
+      {
+        "title": "Cross-border logistics",
+        "text": "We help build international supply chains: routes, logistics hubs, foreign trade and customs matters.",
+        "tags": ["Routes", "Logistics hubs", "Foreign trade"]
+      },
+      {
+        "title": "Energy",
+        "text": "Projects in power generation, grid infrastructure and energy efficiency, including power supply for digital infrastructure.",
+        "tags": ["Generation", "Grids", "Energy efficiency"]
+      },
+      {
+        "title": "Finance and investment",
+        "text": "We work with banks and investment funds, structure deals and build financial models so that participants' projects get funded.",
+        "tags": ["Banks", "Investment funds", "Deal structuring", "Financial modeling"]
+      },
+      {
+        "title": "Business events",
+        "text": "We organize and take part in forums, conferences and business meetings where participants find partners and present their projects.",
+        "tags": ["Forums", "Conferences", "Business meetings"]
+      }
+    ]
+  },
+  "mission": {
+    "title": "Mission and values",
+    "mission_label": "Mission",
+    "mission": "To turn technological cooperation into a driver of systemic growth for the companies and countries taking part in our projects.",
+    "values_label": "Values",
+    "values": [
+      "Equal partnership and mutual benefit",
+      "Focus on results and project delivery",
+      "Expertise and responsibility for decisions",
+      "Openness to international cooperation"
+    ]
+  },
+  "audience": {
+    "title": "Who we work with",
+    "text": "The Center is open to everyone ready to contribute knowledge, technology, resources or capital to joint projects. Every participant gets access to the Center's experts, partners and project team.",
+    "points": [
+      "Members — companies and business associations that take part in the Center's work on an ongoing basis",
+      "Partners — banks, funds, research and expert organizations, industry associations",
+      "Future participants — companies looking for partners and projects to grow"
+    ],
+    "callout": "Every project is a team effort: companies, experts, financial partners and government bodies working together towards a shared result."
+  },
+  "community": {
+    "title": "Sport and community",
+    "lead": "Informal contact strengthens business ties. We develop sports communities and support public initiatives.",
+    "items": [
+      { "icon": "golf", "title": "Golf", "text": "Tournaments and club meetings for participants and partners." },
+      { "icon": "basketball", "title": "Basketball", "text": "Team games and amateur tournaments." },
+      { "icon": "archery", "title": "Archery", "text": "Training and competitions in precision and focus." },
+      { "icon": "jiujitsu", "title": "Jiu-jitsu", "text": "Training sessions and support for the sports community." },
+      { "icon": "community", "title": "Public initiatives", "text": "Social and educational projects, support for youth and amateur sport." }
+    ]
+  },
+  "partners": {
+    "title": "Partners",
+    "items": [
+      { "logo": "partner-icie.svg", "name": "International Congress of Industrialists and Entrepreneurs", "url": "https://ic-ie.com/" }
+    ]
+  },
+  "contacts": {
+    "title": "Tell us about your project",
+    "text": "Write to us to discuss how to join the Center's projects or propose your own.",
+    "email": "info@taic.center",
+    "email_subject": "Inquiry from the TAIC website",
+    "button": "Write to us"
+  },
+  "footer": {
+    "org": "Technology Advancement and International Cooperation Center",
+    "rights": "All rights reserved."
+  }
+}
