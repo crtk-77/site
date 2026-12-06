@@ -210,6 +210,11 @@
         "logo": "partner-b1.svg",
         "name": "B1 Group",
         "url": "https://b1.ru/"
+      },
+      {
+        "logo": "partner-sunzi.png",
+        "name": "Sun Tzu Club for the Study of Strategy and Philosophy",
+        "url": "https://sunzi-club.ru/"
       }
     ]
   },

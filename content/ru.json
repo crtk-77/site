@@ -210,6 +210,11 @@
         "logo": "partner-b1.svg",
         "name": "Группа компаний Б1",
         "url": "https://b1.ru/"
+      },
+      {
+        "logo": "partner-sunzi.png",
+        "name": "Клуб изучения стратегии и философии Суньцзы",
+        "url": "https://sunzi-club.ru/"
       }
     ]
   },
