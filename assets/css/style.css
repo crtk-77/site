@@ -17,7 +17,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); overflow-x: clip; }
 body {
   margin: 0;
   font-family: var(--text);
@@ -181,14 +181,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .callout__mark svg { width: 150px; margin-left: auto; }
 
 /* Sport & community */
-.sports { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+.sports { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
 .sport { background: #fff; padding: 30px 24px; box-shadow: var(--shadow); border-top: 4px solid var(--cyan); }
 .sport:nth-child(2) { border-color: var(--sky); }
 .sport:nth-child(3) { border-color: var(--violet); }
 .sport:nth-child(4) { border-color: var(--blue); }
 .sport:nth-child(5) { border-color: var(--navy); }
 .sport .icon { width: 48px; height: 48px; color: var(--navy); margin-bottom: 20px; }
-.sport h3 { font-size: 18px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+.sport h3 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; font-size: 18px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
 .sport p { font-size: 15px; color: var(--muted); }
 
 /* Partners */
@@ -236,7 +236,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .dirs { grid-template-columns: repeat(2, 1fr); }
   .dir:last-child:nth-child(3n+1) { grid-column: auto; }
   .dir:last-child:nth-child(2n+1) { grid-column: 1 / -1; }
-  .sports { grid-template-columns: repeat(3, 1fr); }
+  .sports { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   :root { --header-h: 72px; }
@@ -268,11 +268,17 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero__points { grid-template-columns: 1fr; gap: 16px; margin: 32px 0 36px; }
   .cards, .dirs { grid-template-columns: 1fr; }
   .dir:last-child:nth-child(n) { grid-column: auto; }
-  .sports { grid-template-columns: repeat(2, 1fr); }
+  .sports { grid-template-columns: minmax(0, 1fr); }
+  .sport { text-align: center; }
+  .sport .icon { margin: 0 auto 20px; }
   .contact__body { padding: 40px 28px; }
   .partner { flex-direction: column; align-items: flex-start; }
   .footer__inner { grid-template-columns: 1fr; }
   .footer__contacts { text-align: left; }
+}
+@media (max-width: 380px) {
+  .section-title { font-size: 26px; }
+  .header__inner { gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

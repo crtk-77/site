@@ -33,7 +33,7 @@
   "lang_switch": "EN",
   "menu_label": "Меню",
   "hero": {
-    "eyebrow": "Technology Advancement and International Cooperation Center",
+    "eyebrow": "Center for Technology Advancement and Industrial Cooperation",
     "title": "Технологии и кооперация для системного роста",
     "points": [
       "Международная экосистема технологического развития и промышленной кооперации",
@@ -148,7 +148,7 @@
   "mission": {
     "title": "Миссия и ценности",
     "mission_label": "Миссия",
-    "mission": "Превращать технологическую кооперацию в драйвер системного роста компаний и стран — участниц наших проектов.",
+    "mission": "Превращать технологическую кооперацию в драйвер системного роста компаний и стран-участниц наших проектов.",
     "values_label": "Ценности",
     "values": [
       "Партнёрство на равных и взаимная выгода",
@@ -215,6 +215,11 @@
         "logo": "partner-sunzi.png",
         "name": "Клуб изучения стратегии и философии Суньцзы",
         "url": "https://sunzi-club.ru/"
+      },
+      {
+        "logo": "partner-trekpro.svg",
+        "name": "ТРЕКПРО Инжиниринг",
+        "url": "https://trekpro.ru/"
       }
     ]
   },

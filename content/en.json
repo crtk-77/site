@@ -1,12 +1,12 @@
 {
   "lang": "en",
   "meta": {
-    "title": "TAIC Center — Technology Advancement and International Cooperation Center",
+    "title": "TAIC Center — Center for Technology Advancement and Industrial Cooperation",
     "description": "TAIC Center (TAICC) is a project office for companies, partners and experts: innovation, digital infrastructure and data centers, cross-border logistics, energy, finance, digitalization and AI, and business events."
   },
   "logo_caption": [
-    "Technology Advancement and",
-    "International Cooperation Center"
+    "Center for Technology Advancement",
+    "and Industrial Cooperation"
   ],
   "nav": [
     [
@@ -33,7 +33,7 @@
   "lang_switch": "RU",
   "menu_label": "Menu",
   "hero": {
-    "eyebrow": "Technology Advancement and International Cooperation Center",
+    "eyebrow": "Center for Technology Advancement and Industrial Cooperation",
     "title": "Technology and cooperation for systemic growth",
     "points": [
       "An international ecosystem for technological development and industrial cooperation",
@@ -46,7 +46,7 @@
     "title": "About us",
     "slogan": "We bring together companies, expertise and capital around the projects of the future",
     "text": [
-      "The Technology Advancement and International Cooperation Center (TAIC Center, TAICC) is a project office for members, partners and companies that want to take part in projects in scientific and technological progress, digital infrastructure, logistics, energy and finance.",
+      "The Center for Technology Advancement and Industrial Cooperation (TAIC Center, TAICC) is a project office for members, partners and companies that want to take part in projects in scientific and technological progress, digital infrastructure, logistics, energy and finance.",
       "We help find partners, assemble a team, prepare a project and support it from idea to implementation."
     ],
     "partner_note": "TAIC Center is an independent organization and a partner of the International Congress of Industrialists and Entrepreneurs (ICIE).",
@@ -215,6 +215,11 @@
         "logo": "partner-sunzi.png",
         "name": "Sun Tzu Club for the Study of Strategy and Philosophy",
         "url": "https://sunzi-club.ru/"
+      },
+      {
+        "logo": "partner-trekpro.svg",
+        "name": "TREKPRO Engineering",
+        "url": "https://trekpro.ru/"
       }
     ]
   },
@@ -226,7 +231,7 @@
     "button": "Write to us"
   },
   "footer": {
-    "org": "Technology Advancement and International Cooperation Center",
+    "org": "Center for Technology Advancement and Industrial Cooperation",
     "rights": "All rights reserved."
   }
 }
