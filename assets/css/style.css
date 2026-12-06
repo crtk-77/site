@@ -192,14 +192,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .sport p { font-size: 15px; color: var(--muted); }
 
 /* Partners */
-.partners { display: flex; flex-wrap: wrap; gap: 28px; }
+/* desktop: all partners in one row; tablet and mobile: one under another */
+.partners { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 28px; }
 .partner {
-  display: flex; align-items: center; gap: 28px; text-decoration: none;
-  padding: 28px 36px; border: 1px solid var(--line); transition: box-shadow .2s, border-color .2s;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 22px; text-decoration: none;
+  padding: 28px 32px; border: 1px solid var(--line); transition: box-shadow .2s, border-color .2s;
 }
 .partner:hover { box-shadow: var(--shadow); border-color: transparent; }
-.partner img { height: 104px; width: auto; max-width: 200px; }
-.partner span { max-width: 260px; font-family: var(--display); font-weight: 600; color: var(--navy); line-height: 1.35; }
+.partner img { height: 104px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+.partner span { font-family: var(--display); font-weight: 600; color: var(--navy); line-height: 1.35; }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: 5fr 7fr; box-shadow: var(--shadow); background: #fff; }
@@ -227,6 +228,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
+  .partners { grid-auto-flow: row; grid-template-columns: 1fr; }
+  .partner { flex-direction: row; align-items: center; gap: 28px; }
+  .partner img { width: 200px; max-width: 200px; flex: 0 0 auto; }
+  .partner span { max-width: 420px; }
   .brand__caption { display: none; }
   .dirs { grid-template-columns: repeat(2, 1fr); }
   .dir:last-child:nth-child(3n+1) { grid-column: auto; }
