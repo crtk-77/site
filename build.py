@@ -277,7 +277,7 @@ def render(c, prefix, other_href, alt_paths):
 <section class="section section--tight" id="contacts">
   <div class="container">
     <div class="contact">
-      <div class="contact__art" aria-hidden="true">{mark_svg(WHITE, CYAN)}</div>
+      <div class="contact__art" aria-hidden="true">{logo_svg(WHITE, CYAN)}</div>
       <div class="contact__body">
         <h2 class="contact__title">{e(contacts["title"])}</h2>
         <p>{e(contacts["text"])}</p>
