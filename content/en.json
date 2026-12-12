@@ -37,7 +37,7 @@
     "title": "Technology and cooperation for systemic growth",
     "points": [
       "An international ecosystem for technological development and industrial cooperation",
-      "An independent partner of the International Congress of Industrialists and Entrepreneurs"
+      "A member of the International Congress of Industrialists and Entrepreneurs"
     ],
     "cta_primary": "Focus areas",
     "cta_secondary": "Get in touch"
@@ -49,7 +49,7 @@
       "The Center for Technology Advancement and Industrial Cooperation (TAIC Center, TAICC) is a project office for members, partners and companies that want to take part in projects in scientific and technological progress, digital infrastructure, logistics, energy and finance.",
       "We help find partners, assemble a team, prepare a project and support it from idea to implementation."
     ],
-    "partner_note": "TAIC Center is an independent organization and a partner of the International Congress of Industrialists and Entrepreneurs (ICIE).",
+    "partner_note": "TAIC Center is a member of the International Congress of Industrialists and Entrepreneurs (ICIE).",
     "cards": [
       {
         "title": "Business and government dialogue",
@@ -172,24 +172,9 @@
     "lead": "Informal contact strengthens business ties. We develop sports communities and support public initiatives.",
     "items": [
       {
-        "icon": "golf",
-        "title": "Golf",
-        "text": "Tournaments and club meetings for participants and partners."
-      },
-      {
         "icon": "basketball",
         "title": "Basketball",
         "text": "Team games and amateur tournaments."
-      },
-      {
-        "icon": "archery",
-        "title": "Archery",
-        "text": "Training and competitions in precision and focus."
-      },
-      {
-        "icon": "jiujitsu",
-        "title": "Brazilian jiu-jitsu",
-        "text": "Training sessions and support for the sports community."
       },
       {
         "icon": "community",

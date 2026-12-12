@@ -25,16 +25,22 @@ def favicon_v():
     return hashlib.md5(favicon_svg().encode()).hexdigest()[:8]
 
 
-# Brand colors (from the ICIE / MKPP palette)
-NAVY = "#1D3176"
-CYAN = "#00A3E2"
+# Color themes. THEME picks one; the page, the logo and the favicon all follow it.
+THEMES = {
+    "navy":     {"primary": "#13294B", "deep": "#0B1A33", "accent": "#4F7CAC", "soft": "#E9EEF4"},
+    "burgundy": {"primary": "#6B1A35", "deep": "#3B0D1D", "accent": "#A33A5C", "soft": "#F5ECEF"},
+    "navy-burgundy": {"primary": "#13294B", "deep": "#0B1A33", "accent": "#8E2043", "soft": "#F3ECEF"},
+}
+import os
+THEME = THEMES[os.environ.get("TAIC_THEME", "burgundy")]
+NAVY = THEME["primary"]
+CYAN = THEME["accent"]
 WHITE = "#FFFFFF"
-SQUARE_COLORS = ["#00A3E2", "#99C2E9", "#5E388E", "#3560AA", "#1D3176", "#00A3E2", "#5E388E", "#99C2E9"]
 
 
 # --------------------------------------------------------------------------
-# Logo "TAICC": heavy T A I C, and the last C is the mark —
-# the C embraces a globe, the person's head is the cyan circle in its opening.
+# Logo "TAICC": heavy T A I C, and the last C is the mark:
+# a C with an accent circle in its opening.
 # --------------------------------------------------------------------------
 def _ring(cx, cy, gap_center, gap_half, r_out=50, r_in=31):
     a1, a2 = math.radians(gap_center + gap_half), math.radians(gap_center - gap_half)
@@ -43,27 +49,18 @@ def _ring(cx, cy, gap_center, gap_half, r_out=50, r_in=31):
             f"L{p(r_in, a2)}A{r_in} {r_in} 0 1 1 {p(r_in, a1)}Z")
 
 
-def _globe(cx, cy, r, ink, sw):
-    h = math.sqrt(r * r - (r / 2) ** 2)
-    return (f'<g fill="none" stroke="{ink}" stroke-width="{sw}">'
-            f'<circle cx="{cx}" cy="{cy}" r="{r}"/><ellipse cx="{cx}" cy="{cy}" rx="{r * 0.45:.2f}" ry="{r}"/>'
-            f'<path d="M{cx} {cy - r}V{cy + r}M{cx - r} {cy}H{cx + r}'
-            f'M{cx - h:.2f} {cy - r / 2}H{cx + h:.2f}M{cx - h:.2f} {cy + r / 2}H{cx + h:.2f}"/></g>')
-
-
 def mark_parts(ink, accent, x=0):
-    """The embrace mark in a 100x100 box starting at x."""
+    """The mark (C with an accent circle) in a 100x100 box starting at x."""
     cx, cy = x + 50, 50
     a = math.radians(12)
     hx, hy = cx + 41 * math.cos(a), cy - 41 * math.sin(a)
-    return (f'<path fill="{ink}" d="{_ring(cx, cy, 12, 30)}"/>' + _globe(cx - 1, cy + 1, 19, ink, 3.2)
+    return (f'<path fill="{ink}" d="{_ring(cx, cy, 12, 30)}"/>'
             + f'<circle cx="{hx:.2f}" cy="{hy:.2f}" r="8.5" fill="{accent}"/>')
 
 
 def favicon_svg():
     """Dark mark on a transparent background; turns white in dark browser themes so it stays visible."""
-    style = (f'<style>@media (prefers-color-scheme: dark){{[fill="{NAVY}"]{{fill:#fff}}'
-             f'[stroke="{NAVY}"]{{stroke:#fff}}}}</style>')
+    style = (f'<style>@media (prefers-color-scheme: dark){{[fill="{NAVY}"]{{fill:#fff}}}}</style>')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 104">{style}{mark_parts(NAVY, CYAN)}</svg>'
 
 
@@ -111,6 +108,18 @@ def e(s):
     return escape(s, quote=True)
 
 
+def hero_art():
+    """Concentric arcs echoing the C of the logo, with the accent circle in the opening."""
+    arcs = []
+    for i, r in enumerate(range(90, 300, 30)):
+        a1, a2 = math.radians(40), math.radians(-40)
+        x1, y1 = 300 + r * math.cos(a1), 300 - r * math.sin(a1)
+        x2, y2 = 300 + r * math.cos(a2), 300 - r * math.sin(a2)
+        arcs.append(f'<path d="M{x1:.1f} {y1:.1f}A{r} {r} 0 1 0 {x2:.1f} {y2:.1f}" '
+                    f'stroke="var(--primary)" stroke-opacity="{0.10 + 0.03 * i:.2f}" stroke-width="{1.5 if i % 2 else 3}"/>')
+    return "".join(arcs) + '<circle cx="490" cy="300" r="26" fill="var(--accent)"/>'
+
+
 def section_title(text, light=False):
     cls = "section-title section-title--light" if light else "section-title"
     return f'<h2 class="{cls}"><span class="section-title__line" aria-hidden="true"></span>{e(text)}</h2>'
@@ -132,13 +141,12 @@ def render(c, prefix, other_href, alt_paths):
     mailto = f'mailto:{contacts["email"]}?subject={quote(contacts["email_subject"])}'
 
     about_cards = "".join(
-        f'<article class="card"><span class="card__num" style="background:{SQUARE_COLORS[i % len(SQUARE_COLORS)]}">{i + 1}</span>'
+        f'<article class="card"><span class="card__num">{i + 1:02d}</span>'
         f'<h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></article>'
         for i, x in enumerate(about["cards"])
     )
     dir_cards = "".join(
-        f'<article class="dir"><div class="dir__head"><span class="dir__num">{i + 1:02d}/</span>'
-        f'<span class="dir__bar" style="background:{SQUARE_COLORS[i % len(SQUARE_COLORS)]}"></span></div>'
+        f'<article class="dir"><span class="dir__num">{i + 1:02d}</span>'
         f'<h3>{e(x["title"])}</h3><p>{e(x["text"])}</p>'
         f'<ul class="tags">{"".join(f"<li>{e(t)}</li>" for t in x["tags"])}</ul></article>'
         for i, x in enumerate(dirs["items"])
@@ -178,8 +186,9 @@ def render(c, prefix, other_href, alt_paths):
 <link rel="icon" href="{prefix}assets/img/favicon.svg?v={favicon_v()}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&family=Wix+Madefor+Text:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
 <link rel="stylesheet" href="{prefix}assets/css/style.css?v={ASSET_V}">
+<style>:root{{--primary:{THEME["primary"]};--primary-deep:{THEME["deep"]};--accent:{THEME["accent"]};--soft:{THEME["soft"]}}}</style>
 </head>
 <body>
 <header class="header" id="top">
@@ -196,14 +205,14 @@ def render(c, prefix, other_href, alt_paths):
 
 <main>
 <section class="hero">
-  <canvas class="hero__globe" aria-hidden="true"></canvas>
+  <svg class="hero__art" viewBox="0 0 600 600" aria-hidden="true" fill="none">{hero_art()}</svg>
   <div class="container hero__inner">
     <p class="hero__eyebrow">{e(hero["eyebrow"])}</p>
     <h1 class="hero__title">{e(hero["title"])}</h1>
     <ul class="hero__points">{hero_points}</ul>
     <div class="hero__actions">
-      <a class="btn btn--light" href="#directions">{e(hero["cta_primary"])}</a>
-      <a class="btn btn--ghost" href="#contacts">{e(hero["cta_secondary"])}</a>
+      <a class="btn btn--primary" href="#directions">{e(hero["cta_primary"])}</a>
+      <a class="btn btn--outline" href="#contacts">{e(hero["cta_secondary"])}</a>
     </div>
   </div>
 </section>
