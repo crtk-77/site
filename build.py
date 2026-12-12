@@ -98,6 +98,7 @@ ICONS = {
     "basketball": '<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7v34M12 12c6 5 6 19 0 24M36 12c-6 5-6 19 0 24"/>',
     "archery": '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/><path d="M24 24 42 6M36 6h6v6"/>',
     "jiujitsu": '<path d="M6 20h36v8H6z"/><path d="M20 28l-6 14M28 28l6 14"/><path d="M20 20v8h8v-8"/>',
+    "pin": '<path d="M24 43s13-12.5 13-23a13 13 0 0 0-26 0c0 10.5 13 23 13 23z"/><circle cx="24" cy="20" r="4.5"/>',
     "community": '<circle cx="16" cy="15" r="5"/><circle cx="32" cy="15" r="5"/><path d="M6 38v-6a8 8 0 0 1 16 0v6M26 38v-6a8 8 0 0 1 16 0v6"/>',
 }
 
@@ -229,7 +230,10 @@ def render(c, prefix, other_href, alt_paths):
   <div class="container">
     {section_title(about["title"])}
     <div class="about">
-      <p class="about__slogan">{e(about["slogan"])}</p>
+      <div class="about__lead">
+        <p class="about__slogan">{e(about["slogan"])}</p>
+        <div class="about__office">{icon("pin")}<div><span>{e(about["office_label"])}</span><strong>{e(about["office"])}</strong></div></div>
+      </div>
       <div class="about__text">{"".join(f"<p>{e(p)}</p>" for p in about["text"])}<p class="about__note">{e(about["partner_note"])}</p></div>
     </div>
     <div class="cards">{about_cards}</div>

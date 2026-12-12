@@ -45,6 +45,8 @@
   "about": {
     "title": "About us",
     "slogan": "We bring together companies, expertise and capital around the projects of the future",
+    "office_label": "Headquarters",
+    "office": "Moscow, Russia",
     "text": [
       "The Center for Technology Advancement and Industrial Cooperation (TAIC Center, TAICC) is a project office for members, partners and companies that want to take part in projects in scientific and technological progress, digital infrastructure, logistics, energy and finance.",
       "We help find partners, assemble a team, prepare a project and support it from idea to implementation."
