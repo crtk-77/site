@@ -40,7 +40,7 @@ WHITE = "#FFFFFF"
 
 # --------------------------------------------------------------------------
 # Logo "TAICC": heavy T A I C, and the last C is the mark:
-# a C with an accent circle in its opening.
+# a C of two segments with an accent circle in its opening.
 # --------------------------------------------------------------------------
 def _ring(cx, cy, gap_center, gap_half, r_out=50, r_in=31):
     a1, a2 = math.radians(gap_center + gap_half), math.radians(gap_center - gap_half)
@@ -49,13 +49,21 @@ def _ring(cx, cy, gap_center, gap_half, r_out=50, r_in=31):
             f"L{p(r_in, a2)}A{r_in} {r_in} 0 1 1 {p(r_in, a1)}Z")
 
 
+def _segment(cx, cy, a_from, a_to, r_out=50, r_in=31):
+    """A piece of a thick ring between two angles (degrees, counter-clockwise)."""
+    p = lambda r, a: f"{cx + r * math.cos(math.radians(a)):.2f} {cy - r * math.sin(math.radians(a)):.2f}"
+    large = 1 if (a_to - a_from) % 360 > 180 else 0
+    return (f"M{p(r_out, a_from)}A{r_out} {r_out} 0 {large} 0 {p(r_out, a_to)}"
+            f"L{p(r_in, a_to)}A{r_in} {r_in} 0 {large} 1 {p(r_in, a_from)}Z")
+
+
 def mark_parts(ink, accent, x=0):
-    """The mark (C with an accent circle) in a 100x100 box starting at x."""
+    """The mark in a 100x100 box starting at x: a C of two segments
+    (a short upper one in the accent color) with an accent circle in its opening."""
     cx, cy = x + 50, 50
-    a = math.radians(12)
-    hx, hy = cx + 41 * math.cos(a), cy - 41 * math.sin(a)
-    return (f'<path fill="{ink}" d="{_ring(cx, cy, 12, 30)}"/>'
-            + f'<circle cx="{hx:.2f}" cy="{hy:.2f}" r="8.5" fill="{accent}"/>')
+    return (f'<path fill="{accent}" d="{_segment(cx, cy, 36, 104)}"/>'
+            f'<path fill="{ink}" d="{_segment(cx, cy, 114, 324)}"/>'
+            f'<circle cx="{cx + 42}" cy="{cy}" r="8.5" fill="{accent}"/>')
 
 
 def favicon_svg():
