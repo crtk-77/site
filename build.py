@@ -195,7 +195,7 @@ def render(c, prefix, other_href, alt_paths):
 <link rel="icon" href="{prefix}assets/img/favicon.svg?v={favicon_v()}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&family=Wix+Madefor+Text:wght@400..800&display=swap">
 <link rel="stylesheet" href="{prefix}assets/css/style.css?v={ASSET_V}">
 <style>:root{{--primary:{THEME["primary"]};--primary-deep:{THEME["deep"]};--accent:{THEME["accent"]};--soft:{THEME["soft"]}}}</style>
 </head>
